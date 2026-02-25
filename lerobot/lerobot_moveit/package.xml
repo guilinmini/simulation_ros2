@@ -3,9 +3,8 @@
 <package format="3">
   <name>lerobot_moveit</name>
   <version>0.0.0</version>
-  <description> ROS 2 package providing MoveIt 2 configuration, launch files, and integration for
-    the LeRobot SO101 robotic arm, enabling motion planning and manipulation in simulation or with
-    real hardware. </description>
+  <description> Lerobot MoveIt package </description>
+  <maintainer email="guilinmini@gmail.com">guilin</maintainer>
   <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>

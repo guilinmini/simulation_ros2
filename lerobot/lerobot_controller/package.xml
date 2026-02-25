@@ -3,11 +3,15 @@
 <package format="3">
   <name>lerobot_controller</name>
   <version>0.0.0</version>
-  <description>ROS 2 package for controlling the LeRobot SO101 robotic arm using ROS 2 Control,
-    including launch files and configuration for simulation and real hardware.</description>
+  <description> Lerobot controller package </description>
+  <maintainer email="guilinmini@gmail.com">guilin</maintainer>
   <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>trajectory_msgs</depend>
+  <depend>ament_index_cpp</depend>
 
   <exec_depend>ros2launch</exec_depend>
   <exec_depend>robot_state_publisher</exec_depend>
