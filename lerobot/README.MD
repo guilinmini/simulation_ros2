@@ -64,3 +64,27 @@ ros2 launch lerobot_controller so101_controller.launch.py
 ros2 launch lerobot_moveit so101_moveit.launch.py
 ```
 
+### 4. Joint Motion Demo (move_demo)
+
+Control the robot arm joints via command line or launch file.
+
+**Start first**
+
+```bash
+ros2 launch lerobot_controller so101_move_gazebo.launch.py
+```
+
+**Method 1: Run the node directly**
+
+```bash
+ros2 run lerobot_controller move_demo 0.2 0.3 1.0 0.5 0.8
+```
+The arguments correspond to joint 1~5 in order. Unspecified joints will use default values.
+
+**Method 2: Use launch file with arguments**
+
+```bash
+ros2 launch lerobot_controller move_demo.launch.py joint1:=0.2 joint2:=0.3 joint3:=1.0 joint4:=0.5 joint5:=0.8
+```
+You can specify only some joints; unspecified joints will use the default values from the launch file.
+
