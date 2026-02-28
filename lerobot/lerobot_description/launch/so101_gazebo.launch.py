@@ -26,7 +26,7 @@ def generate_launch_description():
             str(Path(lerobot_description).parent.resolve())
             ]
         )
-    
+
     robot_description = ParameterValue(Command([
             "xacro ",
             LaunchConfiguration("model"),
@@ -45,7 +45,7 @@ def generate_launch_description():
                 PythonLaunchDescriptionSource([os.path.join(
                     get_package_share_directory("ros_gz_sim"), "launch"), "/gz_sim.launch.py"]),
                 launch_arguments=[
-                    ("gz_args", [" -v 4 -r empty.sdf "]
+                    ("gz_args", [" -v 4 -r src/lerobot/lerobot_description/worlds/camera.sdf "]
                     )
                 ]
              )
@@ -66,11 +66,34 @@ def generate_launch_description():
         ]
     )
 
+    # Camera bridges - bridge Gazebo topics to ROS 2
+    camera_bridge_rgb = Node(
+        package="ros_gz_bridge",
+        executable="parameter_bridge",
+        arguments=[
+            "/camera/rgb/image_raw@sensor_msgs/msg/Image[gz.msgs.Image",
+            "/camera/rgb/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo",
+        ],
+        output="screen"
+    )
+
+    camera_bridge_depth = Node(
+        package="ros_gz_bridge",
+        executable="parameter_bridge",
+        arguments=[
+            "/camera/depth/image_raw@sensor_msgs/msg/Image[gz.msgs.Image",
+            "/camera/depth/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo",
+        ],
+        output="screen"
+    )
+
     return LaunchDescription([
         model_arg,
         gazebo_resource_path,
         robot_state_publisher_node,
         gazebo,
         gz_spawn_entity,
-        gz_ros2_bridge
+        gz_ros2_bridge,
+        camera_bridge_rgb,
+        camera_bridge_depth
     ])
