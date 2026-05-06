@@ -1,0 +1,6 @@
+moveit_setup_assistant_config:
+  URDF:
+    package: lerobot_description
+    relative_path: urdf/so101.urdf.xacro
+  SRDF:
+    relative_path: config/so101.srdf

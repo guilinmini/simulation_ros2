@@ -27,6 +27,7 @@ def generate_launch_description():
             MoveItConfigsBuilder("so101", package_name="lerobot_moveit")
             .robot_description(file_path=so101_urdf_path)
             .robot_description_semantic(file_path="config/so101.srdf")
+            .planning_pipelines(default_planning_pipeline="ompl", pipelines=["ompl"])
             .trajectory_execution(file_path="config/moveit_controllers.yaml")
             .to_moveit_configs()
             )
